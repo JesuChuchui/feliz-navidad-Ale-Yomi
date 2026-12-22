@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#091c30">
+  <meta name="theme-color" content="#050914">
+
   <title>Un regalito hecho con cariño</title>
 
   <style>
@@ -14,7 +15,7 @@
 
     html {
       min-height: 100%;
-      background: #091c30;
+      background: #050914;
     }
 
     body {
@@ -23,204 +24,346 @@
       min-height: 100dvh;
       width: 100%;
       font-family: Georgia, 'Times New Roman', serif;
-      color: #f5f0ed;
+      color: #f8eff5;
+
       background:
-        radial-gradient(circle at 20% 15%, #244d68 0%, transparent 38%),
-        radial-gradient(circle at 85% 80%, #183e58 0%, transparent 38%),
-        linear-gradient(145deg, #071b2c, #102d43 55%, #091c30);
+        radial-gradient(ellipse at 50% 45%, #17213a 0%, transparent 48%),
+        linear-gradient(180deg, #030610, #080c1b 55%, #050914);
+
       display: flex;
       justify-content: center;
       align-items: center;
+
       padding:
-        max(24px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(24px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+        max(22px, env(safe-area-inset-top))
+        max(15px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(15px, env(safe-area-inset-left));
+
       overflow-x: hidden;
       position: relative;
     }
 
-    /* FONDO DE ESTRELLAS */
+    /* =================================
+       CIELO NOCTURNO
+    ================================= */
 
-    .stars {
+    .night-sky {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       overflow: hidden;
+      pointer-events: none;
       z-index: 0;
     }
 
     .star {
       position: absolute;
-      color: #e9e1c8;
+      color: #e8e2f4;
       opacity: 0.65;
-      animation: twinkle 3s infinite alternate;
+      animation: twinkle 3.5s infinite alternate;
+    }
+
+    .star:nth-child(2n) {
+      animation-duration: 5s;
+    }
+
+    .star:nth-child(3n) {
+      color: #eacbdc;
+      animation-duration: 4s;
     }
 
     @keyframes twinkle {
-      from { opacity: 0.25; }
-      to { opacity: 0.9; }
+      from {
+        opacity: 0.18;
+        transform: scale(0.85);
+      }
+      to {
+        opacity: 0.9;
+        transform: scale(1.15);
+      }
     }
 
-    /* CONTENIDO PRINCIPAL */
+    .glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: #7e5c9a;
+      filter: blur(130px);
+      opacity: 0.13;
+      pointer-events: none;
+      z-index: 0;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* =================================
+       LIBRO CENTRAL
+    ================================= */
 
     .container {
-      width: 100%;
-      max-width: 650px;
       position: relative;
       z-index: 1;
-      text-align: center;
+      width: 100%;
+      max-width: 650px;
       margin: auto;
     }
 
-    .intro {
-      margin-bottom: 22px;
+    .book {
+      position: relative;
+      width: 100%;
+      text-align: center;
+
+      padding: clamp(30px, 6vw, 48px)
+               clamp(20px, 5vw, 42px);
+
+      border-radius: 25px;
+
+      background:
+        radial-gradient(circle at 50% 0%, #60446d 0%, transparent 55%),
+        linear-gradient(150deg, #352944, #27344d 55%, #202b43);
+
+      border: 1px solid rgba(220, 188, 218, 0.45);
+
+      box-shadow:
+        0 25px 75px rgba(0, 0, 0, 0.65),
+        inset 0 0 35px rgba(238, 202, 230, 0.035);
+
+      animation: bookAppear 1s ease;
+    }
+
+    @keyframes bookAppear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =================================
+       DECORACIÓN DE LA PORTADA
+    ================================= */
+
+    .moon {
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 13px rgba(255, 218, 151, 0.35));
+    }
+
+    .roses {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      margin: 18px auto 24px;
+    }
+
+    .rose-white {
+      width: 39px;
+      height: 48px;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
+    }
+
+    .rose-red {
+      font-size: 38px;
+      line-height: 1;
+      filter: drop-shadow(0 0 7px rgba(231, 80, 104, 0.3));
+    }
+
+    .eyebrow {
+      color: #e4c8dd;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      line-height: 1.8;
+      margin-bottom: 13px;
     }
 
     .intro h1 {
-      font-size: clamp(30px, 7vw, 43px);
-      line-height: 1.2;
-      color: #f7e9d0;
-      margin: 0 0 10px;
+      color: #f9e7f1;
       font-weight: normal;
+      font-size: clamp(29px, 6vw, 43px);
+      line-height: 1.2;
+      margin: 0 0 14px;
+
+      text-shadow: 0 0 17px rgba(245, 190, 220, 0.22);
     }
 
-    .intro p {
-      color: #c6d7e2;
-      font-size: 16px;
-      letter-spacing: 1px;
-      line-height: 1.6;
-    }
-
-    /* REGALO */
-
-    .gift-area {
-      padding: 15px 12px 25px;
-    }
-
-    .moon {
-      font-size: 37px;
-      margin-bottom: 12px;
+    .intro-message {
+      color: #e3d9e8;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 auto;
+      max-width: 460px;
     }
 
     .gift {
-      font-size: 82px;
-      margin: 10px 0 20px;
-      animation: float 2.5s ease-in-out infinite;
+      font-size: 58px;
+      line-height: 1;
+      margin: 26px auto 17px;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.2));
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
     }
 
-    .gift-area p {
-      color: #d5e1e8;
-      line-height: 1.7;
-      font-size: 16px;
+    .invitation {
+      color: #eadde9;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 auto 8px;
     }
 
-    /* BOTONES */
+    /* =================================
+       BOTONES
+    ================================= */
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
 
     button {
-      border: 1px solid #d6b7a9;
-      background: linear-gradient(135deg, #d7a9a2, #b87e89);
-      color: #10283b;
-      padding: 14px 25px;
-      border-radius: 30px;
-      font-family: Georgia, serif;
-      font-size: 16px;
+      font-family: Georgia, 'Times New Roman', serif;
       cursor: pointer;
-      margin-top: 14px;
-      transition: transform 0.25s, box-shadow 0.25s;
+      border-radius: 30px;
+      transition: transform 0.2s, box-shadow 0.2s;
       -webkit-tap-highlight-color: transparent;
     }
 
     button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 7px 20px #00000045;
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
     }
 
     button:active {
       transform: scale(0.97);
     }
 
-    /* CONTROL MUSICAL */
-
-    .music-control {
-      margin: 10px auto 15px;
+    .primary-button,
+    .music-button {
+      padding: 13px 22px;
+      font-size: 14px;
+      color: #fff7fb;
+      border: 1px solid rgba(255, 226, 242, 0.55);
+      background: linear-gradient(135deg, #b66c9d, #895b9d);
     }
 
     .music-button {
-      background: linear-gradient(135deg, #d9c6a3, #b99b78);
-      border: 1px solid #e8d9bd;
-      color: #263b4b;
-      padding: 12px 22px;
-      font-size: 14px;
-      margin-top: 8px;
+      background: linear-gradient(135deg, #8d7cae, #647d9e);
     }
 
     .music-status {
-      color: #c6d7e2;
-      font-size: 13px;
-      margin-top: 8px;
+      color: #d1c4d8;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 15px auto 0;
       min-height: 18px;
     }
 
-    /* CAPA OSCURA DETRÁS DE LA DEDICATORIA */
+    .footer {
+      color: #d7c9dc;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 25px;
+    }
+
+    /* =================================
+       VENTANA DE LA DEDICATORIA
+    ================================= */
 
     .overlay {
       display: none;
       position: fixed;
       inset: 0;
+      z-index: 10;
+
       width: 100%;
       height: 100%;
       height: 100dvh;
-      z-index: 10;
-      background: rgba(3, 13, 24, 0.80);
+
+      background: rgba(1, 5, 13, 0.86);
+
       justify-content: center;
       align-items: center;
+
       padding:
         max(14px, env(safe-area-inset-top))
         max(14px, env(safe-area-inset-right))
         max(14px, env(safe-area-inset-bottom))
         max(14px, env(safe-area-inset-left));
+
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
     .overlay.show {
       display: flex;
-      animation: fadeBackground 0.35s ease;
+      animation: fadeIn 0.4s ease;
     }
 
-    @keyframes fadeBackground {
+    @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
 
-    /* TARJETA DE DEDICATORIA */
+    /* =================================
+       HOJA DE LIBRO ANTIGUO
+    ================================= */
 
-    .card {
+    .letter {
+      position: relative;
       width: 100%;
-      max-width: 540px;
-      max-height: calc(100dvh - 40px);
+      max-width: 535px;
+      max-height: calc(100dvh - 35px);
       overflow-y: auto;
+
+      padding: clamp(25px, 5vw, 42px);
+
+      border-radius: 5px;
+
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(160, 117, 72, 0.10), transparent 45%),
+        radial-gradient(ellipse at 90% 90%, rgba(160, 117, 72, 0.10), transparent 45%),
+        linear-gradient(145deg, #f5e9d2, #ead8b9 55%, #f4e6cc);
+
+      color: #594333;
+
+      border: 1px solid #c6a77d;
+
+      box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.65),
+        inset 0 0 28px rgba(117, 77, 40, 0.08);
+
       text-align: center;
-      background: rgba(250, 246, 238, 0.985);
-      color: #344454;
-      border-radius: 22px;
-      padding: clamp(22px, 5vw, 38px);
-      box-shadow: 0 15px 55px #00000070;
-      animation: appear 0.65s ease;
       margin: auto;
+
       -webkit-overflow-scrolling: touch;
+      animation: letterOpen 0.65s ease;
     }
 
-    @keyframes appear {
+    @keyframes letterOpen {
       from {
         opacity: 0;
-        transform: translateY(22px) scale(0.98);
+        transform: translateY(20px) scale(0.97);
       }
       to {
         opacity: 1;
@@ -228,24 +371,33 @@
       }
     }
 
-    .card h2 {
-      text-align: center;
-      color: #31556b;
-      font-size: 27px;
-      font-weight: normal;
-      margin: 0 0 18px;
+    .letter-inner {
+      border: 1px solid rgba(142, 105, 69, 0.32);
+      padding: clamp(19px, 4vw, 30px);
     }
 
-    .decoration {
-      text-align: center;
-      color: #b77f91;
-      margin: 15px 0 23px;
+    .letter-moon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .letter h2 {
+      color: #74516a;
+      font-size: clamp(23px, 5vw, 29px);
+      font-weight: normal;
+      margin: 0 0 16px;
+    }
+
+    .letter-decoration {
+      color: #a7787d;
       font-size: 19px;
+      margin: 17px 0 22px;
     }
 
     .message {
-      font-size: 16px;
-      line-height: 1.85;
+      color: #594637;
+      font-size: 15px;
+      line-height: 1.9;
       text-align: center;
     }
 
@@ -254,72 +406,58 @@
     }
 
     .highlight {
-      color: #bd718c;
+      color: #a24e69;
       font-weight: bold;
       text-decoration: underline;
-      text-decoration-color: #dca9b8;
+      text-decoration-color: #c78c91;
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
     }
 
     .patito {
-      text-align: center;
-      margin-top: 25px;
+      margin-top: 24px;
       line-height: 1.8;
     }
 
     .patito .duck {
-      font-size: 35px;
       display: block;
+      font-size: 34px;
       margin-bottom: 8px;
     }
 
     .patito strong {
-      color: #9c687d;
-      font-size: 16px;
+      color: #946078;
+      font-size: 15px;
+      font-weight: normal;
     }
 
     .signature {
-      text-align: center;
       margin-top: 23px;
       line-height: 1.8;
-      color: #52677a;
+      color: #765d50;
+    }
+
+    .signature strong {
+      color: #52765d;
     }
 
     .signature .grinch {
-      color: #54846e;
-      font-size: 14px;
+      color: #64815e;
+      font-size: 13px;
     }
-
-    /* BOTÓN PARA CERRAR */
 
     .close-button {
-      background: linear-gradient(135deg, #d9c6a3, #b99b78);
-      border: 1px solid #e8d9bd;
-      color: #263b4b;
-      padding: 12px 25px;
-      margin-top: 25px;
+      color: #fff8f0;
+      background: linear-gradient(135deg, #98708b, #795d7d);
+      border: 1px solid #b28c9f;
+      padding: 12px 24px;
+      margin-top: 24px;
       font-size: 14px;
     }
 
-    /* FECHA Y PIE */
-
-    .date {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: #a0b7c5;
-    }
-
-    .footer {
-      margin-top: 18px;
-      color: #b7cbd7;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    /* ADAPTACIÓN A IPHONE Y PANTALLAS PEQUEÑAS */
+    /* =================================
+       RESPONSIVE
+    ================================= */
 
     @media (max-width: 480px) {
       body {
@@ -330,53 +468,69 @@
         max-width: 100%;
       }
 
+      .book {
+        border-radius: 21px;
+        padding: 32px 19px;
+      }
+
       .intro h1 {
-        font-size: 32px;
+        font-size: 31px;
       }
 
-      .intro p {
-        font-size: 15px;
+      .intro-message {
+        font-size: 14px;
       }
 
-      .gift {
-        font-size: 76px;
+      .buttons {
+        flex-direction: column;
+        gap: 5px;
       }
 
-      .card {
-        border-radius: 18px;
-        padding: 25px 21px;
+      .primary-button,
+      .music-button {
+        width: min(100%, 260px);
       }
 
-      .card h2 {
-        font-size: 23px;
+      .letter {
+        padding: 17px;
+      }
+
+      .letter-inner {
+        padding: 20px 15px;
       }
 
       .message {
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.8;
-      }
-
-      .patito strong {
-        font-size: 15px;
       }
     }
 
     @media (max-height: 650px) {
-      .card {
-        padding-top: 18px;
-        padding-bottom: 18px;
+      .book {
+        padding-top: 22px;
+        padding-bottom: 22px;
       }
 
-      .card h2 {
+      .moon {
+        font-size: 40px;
         margin-bottom: 12px;
       }
 
-      .decoration {
-        margin: 10px 0 15px;
+      .gift {
+        font-size: 45px;
+        margin: 16px auto 10px;
       }
 
-      .message {
-        line-height: 1.65;
+      .roses {
+        margin: 12px auto;
+      }
+
+      .letter {
+        padding: 15px;
+      }
+
+      .letter-inner {
+        padding: 17px;
       }
     }
   </style>
@@ -384,156 +538,209 @@
 
 <body>
 
-  <!-- ESTRELLAS DEL FONDO -->
+  <!-- CIELO ESTRELLADO -->
 
-  <div class="stars">
-    <span class="star" style="top:8%; left:12%;">✦</span>
-    <span class="star" style="top:20%; left:85%;">✧</span>
-    <span class="star" style="top:48%; left:7%;">✦</span>
-    <span class="star" style="top:72%; left:90%;">✧</span>
-    <span class="star" style="top:88%; left:20%;">✦</span>
-    <span class="star" style="top:35%; left:94%;">✧</span>
+  <div class="night-sky">
+    <span class="star" style="top:7%;left:12%;">✦</span>
+    <span class="star" style="top:14%;left:84%;">✧</span>
+    <span class="star" style="top:25%;left:28%;">·</span>
+    <span class="star" style="top:35%;left:91%;">✦</span>
+    <span class="star" style="top:48%;left:7%;">✧</span>
+    <span class="star" style="top:57%;left:78%;">·</span>
+    <span class="star" style="top:68%;left:18%;">✦</span>
+    <span class="star" style="top:79%;left:92%;">✧</span>
+    <span class="star" style="top:88%;left:35%;">·</span>
+    <span class="star" style="top:93%;left:65%;">✦</span>
+    <span class="star" style="top:42%;left:52%;">·</span>
+    <span class="star" style="top:18%;left:53%;">✦</span>
   </div>
+
+  <div class="glow"></div>
+
+  <!-- PORTADA DEL LIBRO -->
 
   <main class="container">
 
-    <!-- INTRODUCCIÓN -->
+    <section class="book">
 
-    <section class="intro">
-      <h1>Un regalito hecho con cariño</h1>
-      <p>¡Feliz Navidad,<br>Ale Yomi!</p>
-    </section>
-
-    <!-- BOTÓN DE MÚSICA -->
-
-    <div class="music-control">
-
-      <button
-        type="button"
-        class="music-button"
-        id="musicButton"
-        onclick="toggleMusic()"
-      >
-        ♫ Escuchar melodía navideña
-      </button>
-
-      <div class="music-status" id="musicStatus">
-        Una pequeña melodía para acompañar este saludo. ✨
-      </div>
-
-    </div>
-
-    <!-- REGALO -->
-
-    <section class="gift-area" id="giftArea">
+      <!-- LUNA -->
 
       <div class="moon">🌙</div>
 
+      <div class="eyebrow">
+        Una pequeña sorpresa desde Trujillo
+      </div>
+
+      <div class="intro">
+        <h1>¡Feliz Navidad,<br>Ale Yomi!</h1>
+      </div>
+
+      <!-- ROSA BLANCA Y ROSA ROJA -->
+
+      <div class="roses">
+
+        <svg class="rose-white" viewBox="0 0 60 75"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-label="Rosa blanca">
+
+          <path d="M30 45 C28 56 27 64 25 72"
+                fill="none" stroke="#668b69" stroke-width="3"/>
+
+          <path d="M27 61 C13 49 8 57 24 65"
+                fill="#779d75"/>
+
+          <path d="M28 54 C41 42 49 49 31 60"
+                fill="#779d75"/>
+
+          <g fill="#fffdf7" stroke="#e6d9d0" stroke-width="1.2">
+            <ellipse cx="30" cy="23" rx="9" ry="15"/>
+            <ellipse cx="19" cy="28" rx="9" ry="14" transform="rotate(-48 19 28)"/>
+            <ellipse cx="41" cy="28" rx="9" ry="14" transform="rotate(48 41 28)"/>
+            <ellipse cx="21" cy="40" rx="9" ry="12" transform="rotate(-75 21 40)"/>
+            <ellipse cx="39" cy="40" rx="9" ry="12" transform="rotate(75 39 40)"/>
+          </g>
+
+          <circle cx="30" cy="32" r="6" fill="#e8c99c"/>
+          <circle cx="30" cy="32" r="3" fill="#c79a68"/>
+
+        </svg>
+
+        <span class="rose-red" aria-label="Rosa roja">🌹</span>
+
+      </div>
+
+      <!-- REGALO -->
+
       <div class="gift">🎁</div>
 
-      <p>
-        Para mi <span class="highlight">blanquita</span> de lunares y pequitas,
+      <p class="invitation">
+        Para mi blanquita de lunares y pequitas,
         <br>
-        mi <span class="highlight">dormiloncita</span> favorita.
+        mi dormiloncita favorita.
       </p>
 
-      <p>
-        Hay un pequeño saludo esperando por ti.<br>
+      <p class="invitation">
+        Hay un pequeño saludo esperando por ti.
+        <br>
         ¿Te gustaría abrirlo?
       </p>
 
-      <button onclick="openGift()">
-        Abrir mi regalito ✨
-      </button>
+      <!-- BOTONES -->
+
+      <div class="buttons">
+
+        <button
+          type="button"
+          class="primary-button"
+          onclick="openGift()">
+          Abrir mi regalito ♡
+        </button>
+
+        <button
+          type="button"
+          class="music-button"
+          id="musicButton"
+          onclick="toggleMusic()">
+          ♫ Escuchar música
+        </button>
+
+      </div>
+
+      <div class="music-status" id="musicStatus">
+        Una melodía tranquila, creada especialmente para esta sorpresa.
+      </div>
+
+      <div class="footer">
+        Hecho con cariño, desde Trujillo hasta Ilo.
+      </div>
 
     </section>
 
-    <!-- FECHA -->
-
-    <div class="date">
-      25 DE DICIEMBRE · NAVIDAD
-    </div>
-
-    <div class="footer">
-      Una pequeña sorpresa preparada con cariño y espíritu navideño. ✨
-    </div>
-
   </main>
 
-  <!-- VENTANA DE DEDICATORIA -->
+  <!-- DEDICATORIA: HOJA DEL LIBRO -->
 
   <div class="overlay" id="overlay">
 
     <section
-      class="card"
-      id="card"
+      class="letter"
+      id="letter"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="cardTitle"
-    >
+      aria-labelledby="letterTitle">
 
-      <h2 id="cardTitle">Para mi querida Yomi</h2>
+      <div class="letter-inner">
 
-      <div class="decoration">✦ 🌙 🎄 ✦</div>
+        <div class="letter-moon">🌙</div>
 
-      <div class="message">
+        <h2 id="letterTitle">Para mi querida Yomi</h2>
 
-        <p>
-          ¡Feliz Navidad, mi querida
-          <span class="highlight">Alecita</span>!
-          Por segundo año quería dejarte este saludito:
-          que tengas una noche bonita, una cenita rica
-          y tu pedacito de panetón, mi
-          <span class="highlight">glotoncita</span>.
-        </p>
+        <div class="letter-decoration">
+          ✦ ❀ ✦
+        </div>
 
-        <p>
-          Te deseo mucha salud, tranquilidad y motivos
-          para sonreír, mi
-          <span class="highlight">blanquita</span> de lunares
-          y pequitas, dulce como un
-          <span class="highlight">bomboncito</span>.
-        </p>
+        <div class="message">
 
-        <p>
-          ¡Un besito navideño para ti, mi
-          <span class="highlight">amorcito</span>!
-        </p>
+          <p>
+            ¡Feliz Navidad, mi querida
+            <span class="highlight">Alecita</span>!
+            Por segundo año quería dejarte este saludito:
+            que tengas una noche bonita, una cenita rica
+            y tu pedacito de panetón, mi
+            <span class="highlight">glotoncita</span>.
+          </p>
+
+          <p>
+            Te deseo mucha salud, tranquilidad y motivos
+            para sonreír, mi
+            <span class="highlight">blanquita</span> de lunares
+            y pequitas, dulce como un
+            <span class="highlight">bomboncito</span>.
+          </p>
+
+          <p>
+            ¡Un besito navideño para ti, mi
+            <span class="highlight">amorcito</span>!
+          </p>
+
+        </div>
+
+        <div class="letter-decoration">
+          ✦ 🌹 ✦
+        </div>
+
+        <!-- PATITO -->
+
+        <div class="patito">
+          <span class="duck">🐥💛</span>
+
+          <strong>
+            ¡Un abrazo y una feliz Navidad
+            de parte de nuestro Patito!
+          </strong>
+        </div>
+
+        <!-- FIRMA -->
+
+        <div class="signature">
+          Con mucho cariño,<br>
+          <strong>Jesu 💚</strong>
+
+          <p class="grinch">
+            De parte del Grinch de Jesu 🎄
+          </p>
+        </div>
+
+        <!-- CERRAR -->
+
+        <button
+          type="button"
+          class="close-button"
+          onclick="closeGift()">
+          Cerrar dedicatoria ✨
+        </button>
 
       </div>
-
-      <div class="decoration">✦ 🎀 ✦</div>
-
-      <!-- SALUDO DEL PATITO -->
-
-      <div class="patito">
-        <span class="duck">🐥💛</span>
-        <strong>
-          ¡Un abrazo y una feliz Navidad
-          de parte de nuestro Patito!
-        </strong>
-      </div>
-
-      <!-- FIRMA -->
-
-      <div class="signature">
-        Con mucho cariño,<br>
-        <strong>Jesu 💚</strong>
-
-        <p class="grinch">
-          De parte del Grinch de Jesu 🎄
-        </p>
-      </div>
-
-      <!-- BOTÓN PARA CERRAR LA DEDICATORIA -->
-
-      <button
-        type="button"
-        class="close-button"
-        onclick="closeGift()"
-      >
-        Cerrar dedicatoria ✨
-      </button>
 
     </section>
 
@@ -542,8 +749,8 @@
   <script>
 
     // ==========================================
-    // MELODÍA NAVIDEÑA ORIGINAL
-    // Guitarra + Piano + Violín
+    // MÚSICA INSTRUMENTAL ORIGINAL
+    // Piano, cuerda suave y guitarra pulsada.
     // Generada con Web Audio API.
     // ==========================================
 
@@ -554,18 +761,16 @@
     let nextNoteTime = 0;
     let noteIndex = 0;
 
-    // Volumen general moderado.
-    const VOLUME = 0.14;
+    const VOLUME = 0.13;
+    const BEAT = 0.78;
 
-    // Duración de cada pulso.
-    const BEAT = 0.52;
-
-    // Frecuencias musicales.
     const NOTES = {
       C3: 130.81,
+      D3: 146.83,
+      E3: 164.81,
+      F3: 174.61,
       G3: 196.00,
       A3: 220.00,
-      B3: 246.94,
 
       C4: 261.63,
       D4: 293.66,
@@ -580,52 +785,50 @@
       E5: 659.25,
       F5: 698.46,
       G5: 783.99,
-      A5: 880.00,
-      B5: 987.77
+      A5: 880.00
     };
 
-    // Melodía principal de estilo navideño.
+    // Melodía lenta y sencilla.
     const melody = [
-      "E5", "G5", "A5", "G5",
       "E5", "D5", "C5", "D5",
+      "E5", "G5", "E5", null,
 
-      "E5", "G5", "A5", "C5",
-      "B4", "A4", "G4", "E5",
+      "D5", "E5", "F5", "E5",
+      "D5", "C5", "D5", null,
 
-      "G5", "A5", "G5", "E5",
-      "D5", "E5", "G5", "A5",
+      "E5", "G5", "A5", "G5",
+      "E5", "D5", "C5", null,
 
-      "C5", "B4", "A4", "G4",
-      "E5", "D5", "C5", null
+      "D5", "E5", "G5", "E5",
+      "D5", "C5", "C5", null
     ];
 
-    // Acordes de acompañamiento.
+    // Acordes tranquilos.
     const chords = [
-      ["C4", "E4", "G4"],
-      ["G3", "B3", "D4"],
+      ["C3", "E3", "G3"],
+      ["G3", "B4", "D4"],
       ["A3", "C4", "E4"],
-      ["F4", "A4", "C5"],
-      ["C4", "E4", "G4"],
-      ["G3", "B3", "D4"],
-      ["F4", "A4", "C5"],
-      ["C4", "E4", "G4"]
+      ["F3", "A3", "C4"],
+      ["C3", "E3", "G3"],
+      ["G3", "B4", "D4"],
+      ["F3", "A3", "C4"],
+      ["C3", "E3", "G3"]
     ];
 
-    // Crea el contexto de audio.
     function createAudio() {
 
       if (!audioContext) {
 
-        const AudioContextClass =
+        const AudioClass =
           window.AudioContext || window.webkitAudioContext;
 
-        if (!AudioContextClass) {
+        if (!AudioClass) {
           document.getElementById("musicStatus").textContent =
             "Tu navegador no permite reproducir esta melodía.";
           return false;
         }
 
-        audioContext = new AudioContextClass();
+        audioContext = new AudioClass();
 
         masterVolume = audioContext.createGain();
         masterVolume.gain.value = 0;
@@ -635,10 +838,10 @@
       return true;
     }
 
-    // Generador general de sonidos.
-    function playNote(
+    // Generador de notas.
+    function playTone(
       frequency,
-      startTime,
+      start,
       duration,
       type,
       volume,
@@ -651,175 +854,116 @@
       const gain = audioContext.createGain();
 
       oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, start);
 
-      oscillator.frequency.setValueAtTime(
-        frequency,
-        startTime
-      );
-
-      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.setValueAtTime(0.001, start);
 
       gain.gain.linearRampToValueAtTime(
         volume,
-        startTime + attack
+        start + attack
       );
 
       gain.gain.exponentialRampToValueAtTime(
         0.001,
-        startTime + duration
+        start + duration
       );
 
       oscillator.connect(gain);
       gain.connect(masterVolume);
 
-      oscillator.start(startTime);
-      oscillator.stop(startTime + duration + 0.04);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.04);
     }
 
-    // ------------------------------------------
-    // PIANO
-    // Sonido cálido para los acordes.
-    // ------------------------------------------
-
-    function playPiano(note, startTime) {
+    // Piano suave.
+    function playPiano(note, start) {
 
       if (!note) return;
 
       const frequency = NOTES[note];
 
-      playNote(
+      playTone(
         frequency,
-        startTime,
-        0.9,
-        "triangle",
-        0.095,
-        0.025
-      );
-
-      // Armónico para darle más cuerpo.
-      playNote(
-        frequency * 2,
-        startTime,
-        0.45,
-        "sine",
-        0.018,
-        0.025
-      );
-    }
-
-    // ------------------------------------------
-    // GUITARRA
-    // Notas cortas y pulsadas.
-    // ------------------------------------------
-
-    function playGuitar(note, startTime) {
-
-      if (!note) return;
-
-      const frequency = NOTES[note];
-
-      playNote(
-        frequency,
-        startTime,
-        0.24,
+        start,
+        1.15,
         "triangle",
         0.075,
-        0.008
+        0.035
       );
 
-      playNote(
+      playTone(
         frequency * 2,
-        startTime,
-        0.15,
+        start,
+        0.65,
         "sine",
-        0.015,
-        0.008
+        0.012,
+        0.035
       );
     }
 
-    // ------------------------------------------
-    // VIOLÍN
-    // Sonido sostenido para la melodía.
-    // ------------------------------------------
-
-    function playViolin(note, startTime) {
+    // Cuerda sostenida, con una entrada lenta.
+    function playStrings(note, start) {
 
       if (!note) return;
 
       const frequency = NOTES[note];
 
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      const vibrato = audioContext.createOscillator();
-      const vibratoGain = audioContext.createGain();
-
-      oscillator.type = "sawtooth";
-      oscillator.frequency.setValueAtTime(
+      playTone(
         frequency,
-        startTime
+        start,
+        1.65,
+        "sine",
+        0.035,
+        0.35
       );
 
-      // Vibrato suave.
-      vibrato.type = "sine";
-      vibrato.frequency.value = 5;
-
-      vibratoGain.gain.value = 2.5;
-
-      vibrato.connect(vibratoGain);
-      vibratoGain.connect(oscillator.frequency);
-
-      gain.gain.setValueAtTime(0.001, startTime);
-
-      gain.gain.linearRampToValueAtTime(
-        0.042,
-        startTime + 0.12
+      playTone(
+        frequency * 1.5,
+        start,
+        1.25,
+        "triangle",
+        0.009,
+        0.35
       );
-
-      gain.gain.setValueAtTime(
-        0.042,
-        startTime + 0.32
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        startTime + 0.62
-      );
-
-      oscillator.connect(gain);
-      gain.connect(masterVolume);
-
-      vibrato.start(startTime);
-      oscillator.start(startTime);
-
-      oscillator.stop(startTime + 0.67);
-      vibrato.stop(startTime + 0.67);
     }
 
-    // ------------------------------------------
-    // ACOMPAÑAMIENTO DE ACORDES
-    // ------------------------------------------
+    // Guitarra pulsada, suave y discreta.
+    function playGuitar(note, start) {
 
-    function playChord(chord, startTime) {
+      if (!note) return;
+
+      const frequency = NOTES[note];
+
+      playTone(
+        frequency,
+        start,
+        0.38,
+        "triangle",
+        0.045,
+        0.008
+      );
+
+      playTone(
+        frequency * 2,
+        start,
+        0.22,
+        "sine",
+        0.008,
+        0.008
+      );
+    }
+
+    function playChord(chord, start) {
 
       chord.forEach((note, index) => {
 
-        const frequency = NOTES[note];
+        const time = start + index * 0.13;
 
-        // Acordes de piano.
-        playPiano(note, startTime + index * 0.035);
-
-        // Guitarra arpegiada.
-        playGuitar(
-          note,
-          startTime + index * 0.18
-        );
+        playPiano(note, time);
+        playGuitar(note, time + 0.08);
 
       });
     }
-
-    // ------------------------------------------
-    // PROGRAMACIÓN DE LA MÚSICA
-    // ------------------------------------------
 
     function scheduleMusic() {
 
@@ -827,25 +971,25 @@
 
       while (
         nextNoteTime <
-        audioContext.currentTime + 0.18
+        audioContext.currentTime + 0.2
       ) {
 
         const currentNote = melody[noteIndex];
 
-        // Violín lleva la melodía principal.
+        // Melodía de cuerda.
         if (currentNote) {
-          playViolin(currentNote, nextNoteTime);
+          playStrings(currentNote, nextNoteTime);
         }
 
-        // Guitarra acompaña de forma alternada.
+        // Piano en algunas notas.
         if (noteIndex % 2 === 0 && currentNote) {
-          playGuitar(
+          playPiano(
             currentNote,
-            nextNoteTime + 0.12
+            nextNoteTime + 0.06
           );
         }
 
-        // Piano cambia de acorde cada cuatro pulsos.
+        // Acompañamiento cada cuatro pulsos.
         if (noteIndex % 4 === 0) {
 
           const chordIndex =
@@ -862,10 +1006,6 @@
         noteIndex = (noteIndex + 1) % melody.length;
       }
     }
-
-    // ------------------------------------------
-    // CONTROL DE REPRODUCCIÓN
-    // ------------------------------------------
 
     async function toggleMusic() {
 
@@ -892,12 +1032,10 @@
         masterVolume.gain.setTargetAtTime(
           0,
           audioContext.currentTime,
-          0.08
+          0.12
         );
 
-        button.textContent =
-          "♫ Reanudar melodía navideña";
-
+        button.textContent = "♫ Reanudar música";
         status.textContent = "Melodía en pausa.";
 
         return;
@@ -922,68 +1060,60 @@
         masterVolume.gain.setTargetAtTime(
           VOLUME,
           audioContext.currentTime,
-          0.3
+          0.45
         );
 
         nextNoteTime =
-          audioContext.currentTime + 0.08;
+          audioContext.currentTime + 0.1;
 
         scheduleMusic();
 
         musicTimer = setInterval(
           scheduleMusic,
-          80
+          100
         );
 
-        button.textContent =
-          "♫ Pausar melodía navideña";
+        button.textContent = "♫ Pausar música";
 
         status.textContent =
-          "Reproduciendo una melodía para ti. 🎄";
+          "Una melodía tranquila para acompañar tu Navidad. 🎄";
 
       } catch (error) {
 
         musicPlaying = false;
 
         status.textContent =
-          "No se pudo iniciar la música. Inténtalo nuevamente.";
+          "No se pudo iniciar la música. Inténtalo otra vez.";
 
       }
     }
 
-    // ------------------------------------------
-    // ABRIR DEDICATORIA
-    // ------------------------------------------
+    // ==========================================
+    // ABRIR Y CERRAR LA DEDICATORIA
+    // ==========================================
 
     function openGift() {
 
-      const overlay =
-        document.getElementById("overlay");
+      const overlay = document.getElementById("overlay");
+      const letter = document.getElementById("letter");
 
       overlay.classList.add("show");
 
       document.body.style.overflow = "hidden";
 
-      document.getElementById("card").scrollTop = 0;
-
+      letter.scrollTop = 0;
     }
-
-    // ------------------------------------------
-    // CERRAR DEDICATORIA
-    // ------------------------------------------
 
     function closeGift() {
 
-      const overlay =
-        document.getElementById("overlay");
+      const overlay = document.getElementById("overlay");
 
       overlay.classList.remove("show");
 
       document.body.style.overflow = "";
-
     }
 
-    // Cerrar si se toca fuera de la tarjeta.
+    // Cerrar al tocar fuera de la hoja.
     document.getElementById("overlay").addEventListener(
       "click",
       function(event) {
@@ -995,23 +1125,17 @@
       }
     );
 
-    // Cerrar con la tecla Escape.
-    document.addEventListener(
-      "keydown",
-      function(event) {
+    // Cerrar con Escape.
+    document.addEventListener("keydown", function(event) {
 
-        if (event.key === "Escape") {
-          closeGift();
-        }
-
+      if (event.key === "Escape") {
+        closeGift();
       }
-    );
 
-    // ------------------------------------------
-    // LIMPIEZA DEL AUDIO AL SALIR
-    // ------------------------------------------
+    });
 
-    window.addEventListener("pagehide", () => {
+    // Detener audio al abandonar la página.
+    window.addEventListener("pagehide", function() {
 
       musicPlaying = false;
 
@@ -1019,10 +1143,7 @@
         clearInterval(musicTimer);
       }
 
-      if (
-        audioContext &&
-        audioContext.state !== "closed"
-      ) {
+      if (audioContext && audioContext.state !== "closed") {
         audioContext.close();
       }
 
@@ -1032,4 +1153,5 @@
 
 </body>
 </html>
+
 
